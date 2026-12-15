@@ -14,8 +14,9 @@ import java.util.List;
  * Reads and writes the key list stored in SharedPreferences and in import/export files.
  *
  * <p>Older kboard versions saved a JSON array of strings. kboard Plus saves a JSON array of
- * objects, {@code {"text":"...","color":123}}, and still accepts the string form. A missing
- * color means the key uses the keyboard background.
+ * objects, {@code {"text":"...","buttonLabel":"...","color":123}}, and still accepts the
+ * string form. A missing button label falls back to the key text; a missing color means the key
+ * uses the keyboard background.
  */
 public final class KeyStore {
 
@@ -41,7 +42,7 @@ public final class KeyStore {
                 continue;
             }
             if (element.isJsonPrimitive() && element.getAsJsonPrimitive().isString()) {
-                keys.add(new UserKey(element.getAsString(), null));
+                keys.add(new UserKey(element.getAsString(), null, null));
             } else if (element.isJsonObject()) {
                 keys.add(fromObject(element.getAsJsonObject()));
             }
@@ -55,6 +56,9 @@ public final class KeyStore {
             for (UserKey key : keys) {
                 JsonObject object = new JsonObject();
                 object.addProperty("text", key == null || key.text == null ? "" : key.text);
+                if (key != null && key.buttonLabel != null && key.buttonLabel.length() > 0) {
+                    object.addProperty("buttonLabel", key.buttonLabel);
+                }
                 if (key != null && key.color != null) {
                     object.addProperty("color", key.color);
                 }
@@ -69,11 +73,15 @@ public final class KeyStore {
         if (object.has("text") && !object.get("text").isJsonNull()) {
             text = object.get("text").getAsString();
         }
+        String buttonLabel = null;
+        if (object.has("buttonLabel") && !object.get("buttonLabel").isJsonNull()) {
+            buttonLabel = object.get("buttonLabel").getAsString();
+        }
         Integer color = null;
         if (object.has("color") && !object.get("color").isJsonNull()) {
             color = readColor(object.get("color"));
         }
-        return new UserKey(text, color);
+        return new UserKey(text, buttonLabel, color);
     }
 
     private static Integer readColor(JsonElement element) {

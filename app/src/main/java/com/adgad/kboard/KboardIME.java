@@ -163,6 +163,20 @@ public class KboardIME  extends InputMethodService
         }
     }
 
+    private String getKeyLabel(int code) {
+        if (code == -6) {
+            return (mScreen + 1) + "/" + totalScreens;
+        } else if (code < -100 && code >= (-100 - mKeysPerScreen)) {
+            UserKey userKey = userKeyForCode(code);
+            if (userKey == null) {
+                return "NO_VALUE";
+            }
+            String displayLabel = userKey.getDisplayLabel();
+            return displayLabel == null ? "NO_VALUE" : displayLabel;
+        }
+        return "";
+    }
+
     private List<String> keyTexts() {
         ArrayList<String> texts = new ArrayList<String>();
         for (UserKey key : keys) {
@@ -175,7 +189,7 @@ public class KboardIME  extends InputMethodService
     private void resetKeyChars() {
         String newString;
         for(Keyboard.Key key:mKeys) {
-            newString = getKeyString(key.codes[0]);
+            newString = getKeyLabel(key.codes[0]);
             if (key instanceof KBoard.LatinKey) {
                 UserKey userKey = userKeyForCode(key.codes[0]);
                 ((KBoard.LatinKey) key).backgroundColor = userKey == null ? null : userKey.color;

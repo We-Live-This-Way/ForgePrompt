@@ -11,7 +11,7 @@
         android:paddingBottom="8dp">
 
         <EditText
-            android:id="@+id/word"
+            android:id="@+id/button_label"
             android:inputType="textNoSuggestions"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -19,7 +19,28 @@
             android:layout_marginLeft="8dp"
             android:layout_marginRight="8dp"
             android:layout_marginBottom="4dp"
-            android:hint="Text"
+            android:hint="@string/button_label_hint"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginBottom="4dp"
+            android:text="@string/button_label_help"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/word"
+            android:inputType="textNoSuggestions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginRight="8dp"
+            android:layout_marginBottom="4dp"
+            android:hint="@string/macro_content_hint"
             android:importantForAutofill="no"
             />
 

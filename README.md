@@ -1,6 +1,6 @@
 # ForgePrompt
 
-ForgePrompt is a programmable Android keyboard for phrases, macros, and one-tap replies. Each key can have its own color, and key size is Small, Medium, or Large.
+ForgePrompt is a programmable Android keyboard for phrases, macros, and one-tap replies. Each key can have a separate optional button label (including emoji) and its own color; key size is Small, Medium, or Large. The label changes only what the button displays—the saved macro content still inserts or runs unchanged. Leave the label blank to keep displaying the macro content.
 
 The name on the launcher, in the keyboard list, and in Settings is ForgePrompt. The application id remains `com.adgad.kboard.plus`, so an update keeps keys already stored by this app.
 
