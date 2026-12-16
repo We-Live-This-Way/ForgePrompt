@@ -97,6 +97,7 @@ public class CustomKeysActivity extends Activity implements AddWordDialogFragmen
         args.putInt("index", index);
         if (key != null) {
             args.putString("word", key.text);
+            args.putString("buttonLabel", key.buttonLabel);
             if (key.color != null) {
                 args.putBoolean("hasColor", true);
                 args.putInt("color", key.color);
@@ -111,9 +112,14 @@ public class CustomKeysActivity extends Activity implements AddWordDialogFragmen
     public void onDialogPositiveClick(DialogFragment dialog, int index) {
         TextView t = dialog.getDialog().findViewById(R.id.word);
         String text = t.getText().toString();
+        TextView labelField = dialog.getDialog().findViewById(R.id.button_label);
+        String buttonLabel = labelField.getText().toString();
+        if (buttonLabel.trim().length() == 0) {
+            buttonLabel = null;
+        }
         Integer color = ((AddWordDialogFragment) dialog).getSelectedColor();
         if(text.length() > 0) {
-            UserKey key = new UserKey(text, color);
+            UserKey key = new UserKey(text, buttonLabel, color);
             if (index >= 0) {
                 adapter.set(index, key);
             } else {

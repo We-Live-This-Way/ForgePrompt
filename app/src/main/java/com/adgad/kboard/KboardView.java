@@ -11,6 +11,8 @@ import android.inputmethodservice.Keyboard;
 import android.inputmethodservice.KeyboardView;
 import android.os.Build;
 import android.preference.PreferenceManager;
+import android.text.TextPaint;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 
 
@@ -25,7 +27,7 @@ public class KboardView extends KeyboardView {
 
     private final SharedPreferences sharedPref;
     private Canvas mCanvas;
-    private final Paint mPaint = new Paint();
+    private final TextPaint mPaint = new TextPaint();
     private final Paint mBackground = new Paint();
     private final Paint mKey = new Paint();
     float[] hsv = new float[3];
@@ -144,7 +146,15 @@ public class KboardView extends KeyboardView {
                     mPaint.setTypeface(Typeface.create(Typeface.DEFAULT, isBold ? Typeface.BOLD : Typeface.NORMAL));
                     mPaint.setUnderlineText(false);
                 }
-                canvas.drawText(ellipsize(label, maxLabelChars), key.x + ((key.width - marginRight) / 2) + marginLeft, key.y + ((key.height - marginBottom) / 2) + marginTop, mPaint);
+                String visibleLabel;
+                if ("5".equals(sharedPref.getString("rows", "5"))
+                        && KeyGrid.isKeyCode(key.codes[0], KeyGrid.keysPerPage(5))) {
+                    float availableWidth = Math.max(1f, key.width - marginLeft - marginRight - (8 * textScale));
+                    visibleLabel = TextUtils.ellipsize(label, mPaint, availableWidth, TextUtils.TruncateAt.END).toString();
+                } else {
+                    visibleLabel = ellipsize(label, maxLabelChars);
+                }
+                canvas.drawText(visibleLabel, key.x + ((key.width - marginRight) / 2) + marginLeft, key.y + ((key.height - marginBottom) / 2) + marginTop, mPaint);
             }
         }
     }

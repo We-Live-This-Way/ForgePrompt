@@ -8,6 +8,7 @@ import java.util.List;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 public class KeyStoreTest {
@@ -19,6 +20,7 @@ public class KeyStoreTest {
 
         assertEquals(4, keys.size());
         assertEquals("thanks", keys.get(0).text);
+        assertNull(keys.get(0).buttonLabel);
         assertNull(keys.get(0).color);
         assertEquals("lol!", keys.get(1).text);
         assertEquals("/exec!dt(!),e($0)", keys.get(2).text);
@@ -54,6 +56,28 @@ public class KeyStoreTest {
         assertNull(keys.get(1).color);
         assertFalse(json.contains("\"color\":null"));
         assertFalse(json.substring(json.indexOf("lol!")).contains("\"color\""));
+        assertFalse(json.contains("\"buttonLabel\""));
+    }
+
+    @Test
+    public void roundTripsButtonLabelSeparatelyFromMacroContent() {
+        String macro = "/Italicise Previous!dw,i(_$0_)";
+        String label = "Italicize 🖋️";
+        UserKey key = new UserKey(macro, label, 0xFF009688);
+        String json = KeyStore.toJson(Arrays.asList(key));
+
+        assertTrue(json.contains("\"buttonLabel\":\"Italicize 🖋️\""));
+        List<UserKey> loaded = KeyStore.fromJson(json);
+        assertEquals(macro, loaded.get(0).text);
+        assertEquals(label, loaded.get(0).buttonLabel);
+        assertEquals(label, loaded.get(0).getDisplayLabel());
+        assertEquals(Integer.valueOf(0xFF009688), loaded.get(0).color);
+    }
+
+    @Test
+    public void displayLabelFallsBackToMacroTextWhenUnsetOrEmpty() {
+        assertEquals("thanks", new UserKey("thanks").getDisplayLabel());
+        assertEquals("thanks", new UserKey("thanks", "", null).getDisplayLabel());
     }
 
     @Test

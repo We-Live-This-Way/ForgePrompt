@@ -90,9 +90,13 @@ public class AddWordDialogFragment extends DialogFragment {
         LayoutInflater inflater = getActivity().getLayoutInflater();
 
         String existingWord = getArguments().getString("word");
+        String existingButtonLabel = getArguments().getString("buttonLabel");
         View view = inflater.inflate(R.layout.dialog_new_word, null);
         if(existingWord != null) {
             ((TextView)view.findViewById(R.id.word)).setText(existingWord);
+        }
+        if (existingButtonLabel != null) {
+            ((TextView) view.findViewById(R.id.button_label)).setText(existingButtonLabel);
         }
         if (getArguments().getBoolean("hasColor", false)) {
             selectedColor = getArguments().getInt("color");

@@ -701,6 +701,16 @@
         <item>"8"</item>
     </string-array>
 
+    <string-array name="row_layout_entries">
+        <item>1 row</item>
+        <item>3 rows</item>
+        <item>4 rows</item>
+        <item>5 columns × 10 rows</item>
+        <item>6 rows</item>
+        <item>7 rows</item>
+        <item>8 rows</item>
+    </string-array>
+
     <string-array name="fontsizes">
         <item>"24"</item>
         <item>"28"</item>
