@@ -49,8 +49,7 @@ public class KboardIME  extends InputMethodService
     private int mScreen = 0;
     private int totalScreens = 0;
     private int mRows = 5;
-    private int mKeysPerScreen = 12;
-    private int mKeysPerRow = 4;
+    private int mKeysPerScreen = KeyGrid.keysPerPage(mRows);
 
 
 
@@ -77,8 +76,7 @@ public class KboardIME  extends InputMethodService
         mPassiveAggressive = sharedPref.getBoolean("passive_aggressive", false);
         mKeySize = sharedPref.getString(KeySize.PREF, KeySize.MEDIUM);
         mRows = Integer.parseInt(Objects.requireNonNull(sharedPref.getString("rows", "5")));
-        mKeysPerRow = (mRows == 1) ? 1 : 4;
-        mKeysPerScreen = mRows * mKeysPerRow;
+        mKeysPerScreen = KeyGrid.keysPerPage(mRows);
         setKeys();
     }
 
@@ -95,7 +93,10 @@ public class KboardIME  extends InputMethodService
                 keys = Keys.getDefault();
             }
         }
-        totalScreens = (int)Math.ceil((double)keys.size() / (mRows * mKeysPerRow));
+        totalScreens = KeyGrid.pageCount(keys.size(), mKeysPerScreen);
+        if (mScreen >= totalScreens) {
+            mScreen = 0;
+        }
 
     }
     @Override public void onInitializeInterface() {
@@ -140,8 +141,8 @@ public class KboardIME  extends InputMethodService
     }
 
     private UserKey userKeyForCode(int code) {
-        if (code < -100 && code >= (-100 - mKeysPerScreen)) {
-            int indOfKey = -(code + 101 - (mScreen * mKeysPerScreen));
+        if (KeyGrid.isKeyCode(code, mKeysPerScreen)) {
+            int indOfKey = KeyGrid.indexForCode(code, mScreen, mKeysPerScreen);
             if (indOfKey >= 0 && indOfKey < keys.size()) {
                 return keys.get(indOfKey);
             }
@@ -152,7 +153,7 @@ public class KboardIME  extends InputMethodService
     private String getKeyString(int code) {
         if (code == -6) {
             return (mScreen + 1) + "/" + totalScreens;
-        } else if (code < -100 && code >= (-100 - mKeysPerScreen)) {
+        } else if (KeyGrid.isKeyCode(code, mKeysPerScreen)) {
             UserKey userKey = userKeyForCode(code);
             if (userKey == null || userKey.text == null) {
                 return "NO_VALUE";
@@ -166,7 +167,7 @@ public class KboardIME  extends InputMethodService
     private String getKeyLabel(int code) {
         if (code == -6) {
             return (mScreen + 1) + "/" + totalScreens;
-        } else if (code < -100 && code >= (-100 - mKeysPerScreen)) {
+        } else if (KeyGrid.isKeyCode(code, mKeysPerScreen)) {
             UserKey userKey = userKeyForCode(code);
             if (userKey == null) {
                 return "NO_VALUE";
