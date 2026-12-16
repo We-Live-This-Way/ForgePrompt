@@ -52,8 +52,8 @@
             />
         <ListPreference
             android:key="rows"
-            android:title="Number of Rows"
-            android:entries="@array/rows"
+            android:title="Keyboard Layout"
+            android:entries="@array/row_layout_entries"
             android:entryValues="@array/rows"/>
         <ListPreference
             android:key="keysize"

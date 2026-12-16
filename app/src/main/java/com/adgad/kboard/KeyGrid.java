@@ -2,26 +2,30 @@ package com.adgad.kboard;
 
 /**
  * Grid sizing and paging rules for the custom keyboard keys.
- * The five-row layout is expanded to ten columns; other row settings keep
- * their existing column counts.
+ * The 5-row preference selects the requested 5-column by 10-row grid;
+ * other row settings keep their existing layouts.
  */
 final class KeyGrid {
 
     private KeyGrid() {
     }
 
-    static int columnsForRows(int rows) {
-        if (rows == 1) {
+    static int columnsForRows(int rowSetting) {
+        if (rowSetting == 1) {
             return 1;
         }
-        if (rows == 5) {
-            return 10;
+        if (rowSetting == 5) {
+            return 5;
         }
         return 4;
     }
 
-    static int keysPerPage(int rows) {
-        return rows * columnsForRows(rows);
+    static int visibleRowsForSetting(int rowSetting) {
+        return rowSetting == 5 ? 10 : rowSetting;
+    }
+
+    static int keysPerPage(int rowSetting) {
+        return visibleRowsForSetting(rowSetting) * columnsForRows(rowSetting);
     }
 
     static int pageCount(int keyCount, int keysPerPage) {

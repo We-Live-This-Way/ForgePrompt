@@ -148,7 +148,7 @@ public class KboardView extends KeyboardView {
                 }
                 String visibleLabel;
                 if ("5".equals(sharedPref.getString("rows", "5"))
-                        && KeyGrid.isKeyCode(key.codes[0], 50)) {
+                        && KeyGrid.isKeyCode(key.codes[0], KeyGrid.keysPerPage(5))) {
                     float availableWidth = Math.max(1f, key.width - marginLeft - marginRight - (8 * textScale));
                     visibleLabel = TextUtils.ellipsize(label, mPaint, availableWidth, TextUtils.TruncateAt.END).toString();
                 } else {

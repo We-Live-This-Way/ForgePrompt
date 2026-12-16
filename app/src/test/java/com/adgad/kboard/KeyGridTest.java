@@ -9,17 +9,22 @@ import static org.junit.Assert.assertTrue;
 public class KeyGridTest {
 
     @Test
-    public void fiveRowsHaveTenColumnsAndFiftyKeysPerPage() {
-        assertEquals(10, KeyGrid.columnsForRows(5));
+    public void fiveLayoutHasFiveColumnsAndTenRows() {
+        assertEquals(5, KeyGrid.columnsForRows(5));
+        assertEquals(10, KeyGrid.visibleRowsForSetting(5));
         assertEquals(50, KeyGrid.keysPerPage(5));
     }
 
     @Test
-    public void otherRowSettingsKeepTheirExistingColumnCounts() {
+    public void otherRowSettingsKeepTheirExistingDimensions() {
         assertEquals(1, KeyGrid.columnsForRows(1));
+        assertEquals(1, KeyGrid.visibleRowsForSetting(1));
         assertEquals(4, KeyGrid.columnsForRows(4));
+        assertEquals(4, KeyGrid.visibleRowsForSetting(4));
         assertEquals(4, KeyGrid.columnsForRows(6));
+        assertEquals(6, KeyGrid.visibleRowsForSetting(6));
         assertEquals(4, KeyGrid.columnsForRows(8));
+        assertEquals(8, KeyGrid.visibleRowsForSetting(8));
     }
 
     @Test

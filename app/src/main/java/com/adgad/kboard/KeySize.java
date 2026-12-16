@@ -2,8 +2,8 @@ package com.adgad.kboard;
 
 /**
  * Key size preference. Medium matches the original kboard key height and text size.
- * Most keyboard grids stay four keys across; five-row mode uses ten columns and
- * single-row mode uses one. Size changes height and label size.
+ * Most keyboard grids stay four keys across; the five-row preference uses five
+ * columns by ten rows, and single-row mode uses one column. Size changes height and label size.
  */
 public final class KeySize {
 
